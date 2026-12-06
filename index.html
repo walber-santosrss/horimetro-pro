@@ -94,7 +94,12 @@
           <input id="login-email" type="email" required placeholder="Ex: operador@obra.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
         </div>
         <div>
-          <label for="login-password" class="block text-xs font-medium text-slate-300 mb-1">Senha</label>
+          <div class="flex items-center justify-between mb-1">
+            <label for="login-password" class="block text-xs font-medium text-slate-300">Senha</label>
+            <button id="btn-forgot-password" type="button" class="text-xs text-amber-400 hover:text-amber-300 underline cursor-pointer">
+              Esqueci minha senha
+            </button>
+          </div>
           <input id="login-password" type="password" required placeholder="Sua senha" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
         </div>
         <p id="login-info" class="hidden text-xs text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-3 py-2"></p>
@@ -115,6 +120,26 @@
         </button>
         <button id="btn-demo-login" type="button" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2 px-4 rounded-xl text-xs transition-colors cursor-pointer">
           Entrar com Conta Demo Local
+        </button>
+      </form>
+
+      <!-- Formulário de Recuperação de Senha -->
+      <form id="forgot-form" class="hidden space-y-4">
+        <div>
+          <h3 class="text-sm font-bold text-white">Recuperar Senha</h3>
+          <p class="text-xs text-slate-400 mt-0.5">Informe o e-mail da sua conta para receber o link de redefinição.</p>
+        </div>
+        <div>
+          <label for="forgot-email" class="block text-xs font-medium text-slate-300 mb-1">E-mail da conta *</label>
+          <input id="forgot-email" type="email" required placeholder="Ex: operador@obra.com" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
+        </div>
+        <p id="forgot-info" class="hidden text-xs text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 rounded-lg px-3 py-2"></p>
+        <p id="forgot-error" class="hidden text-xs text-rose-400"></p>
+        <button id="btn-forgot-submit" type="submit" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 px-4 rounded-xl text-sm transition-colors shadow-lg shadow-amber-500/20 cursor-pointer">
+          Enviar link de recuperação
+        </button>
+        <button id="btn-back-login" type="button" class="w-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold py-2 px-4 rounded-xl text-xs transition-colors cursor-pointer">
+          Voltar para o login
         </button>
       </form>
 
@@ -255,8 +280,7 @@
                 <span class="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-medium">Base</span>
               </div>
               <div class="my-3">
-                <span id="live-initial-value" class="text-3xl sm:text-4xl font-mono-num font-bold text-slate-200">0.00</span>
-                <span class="text-sm text-slate-400 ml-1">h</span>
+                <span id="live-initial-value" class="text-3xl sm:text-4xl font-mono-num font-bold text-slate-200">00h 00min</span>
               </div>
               <p class="text-xs text-slate-400">
                 Iniciado às <span id="live-start-time" class="text-slate-300 font-medium">--:--:--</span>
@@ -273,8 +297,7 @@
                 </span>
               </div>
               <div class="my-3">
-                <span id="live-current-value" class="text-3xl sm:text-4xl font-mono-num font-bold text-amber-400">0.0000</span>
-                <span class="text-sm text-amber-300/70 ml-1">h</span>
+                <span id="live-current-value" class="text-2xl sm:text-4xl font-mono-num font-bold text-amber-400">00h 00m 00s</span>
               </div>
               <div class="flex items-center justify-between text-xs text-slate-400">
                 <span>Tempo decorrido: <strong id="live-elapsed-hms" class="text-slate-200 font-mono-num">00:00:00</strong></span>
@@ -497,6 +520,28 @@
     </div>
   </div>
 
+  <!-- Modal: Redefinir Nova Senha (após link do e-mail) -->
+  <div id="reset-password-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+    <form id="reset-password-form" class="bg-slate-900 border border-slate-700 rounded-2xl max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div>
+        <h3 class="text-base font-bold text-white">Definir Nova Senha</h3>
+        <p class="text-xs text-slate-400 mt-0.5">Digite sua nova senha de acesso ao HorímetroPro.</p>
+      </div>
+      <div>
+        <label for="new-password-input" class="block text-xs font-medium text-slate-300 mb-1">Nova senha (mín. 6 caracteres) *</label>
+        <input id="new-password-input" type="password" minlength="6" required placeholder="Nova senha" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+      </div>
+      <div>
+        <label for="confirm-new-password-input" class="block text-xs font-medium text-slate-300 mb-1">Confirmar nova senha *</label>
+        <input id="confirm-new-password-input" type="password" minlength="6" required placeholder="Repita a nova senha" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500" />
+      </div>
+      <p id="reset-password-error" class="hidden text-xs text-rose-400"></p>
+      <button id="btn-save-new-password" type="submit" class="w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm cursor-pointer">
+        Salvar Nova Senha
+      </button>
+    </form>
+  </div>
+
   <!-- Toast de Feedback -->
   <div id="toast" class="hidden fixed bottom-5 right-5 z-50 bg-slate-800 border border-slate-700 text-white text-sm font-medium px-4 py-3 rounded-xl shadow-2xl transition-opacity"></div>
 
@@ -651,8 +696,8 @@
         setSyncBadge('syncing', 'Sincronizando...');
         try {
           const [mRes, eRes] = await Promise.all([
-            supabaseClient.from('machines').select('*').eq('user_id', currentUser.id).order('created_at', { ascending: true }),
-            supabaseClient.from('hour_entries').select('*').eq('user_id', currentUser.id).order('entry_date', { ascending: true })
+            supabaseClient.from('maquinas').select('*').eq('usuario_id', currentUser.id).order('criado_em', { ascending: true }),
+            supabaseClient.from('lancamentos_horimetro').select('*').eq('usuario_id', currentUser.id).order('data_lancamento', { ascending: true })
           ]);
           if (mRes.error || eRes.error) {
             setSyncBadge('local', 'Local (tabelas pendentes)');
@@ -660,24 +705,24 @@
           }
           const cloudMachines = (mRes.data || []).map((r) => ({
             id: r.id,
-            nickname: r.nickname,
-            name: r.name,
-            model: r.model,
-            tonnage: Number(r.tonnage),
-            hourlyRate: Number(r.hourly_rate),
+            nickname: r.apelido,
+            name: r.nome,
+            model: r.modelo,
+            tonnage: Number(r.tonelada),
+            hourlyRate: Number(r.valor_hora),
             whatsapp: r.whatsapp || ''
           }));
           const cloudEntries = (eRes.data || []).map((r) => ({
             id: r.id,
-            machineId: r.machine_id,
-            machineNickname: r.machine_nickname,
-            machineModel: r.machine_model,
-            hourlyRate: Number(r.hourly_rate),
-            initialHM: Number(r.initial_hm),
-            finalHM: Number(r.final_hm),
-            diffHours: Number(r.diff_hours),
-            totalAmount: Number(r.total_amount),
-            dateISO: r.entry_date
+            machineId: r.maquina_id,
+            machineNickname: r.maquina_apelido,
+            machineModel: r.maquina_modelo,
+            hourlyRate: Number(r.valor_hora),
+            initialHM: Number(r.horimetro_inicial),
+            finalHM: Number(r.horimetro_final),
+            diffHours: Number(r.diferenca_horas),
+            totalAmount: Number(r.valor_total),
+            dateISO: r.data_lancamento
           }));
 
           state.machines = cloudMachines;
@@ -696,14 +741,14 @@
       async function cloudUpsertMachine(m) {
         if (!isCloudUser()) return;
         try {
-          const { error } = await supabaseClient.from('machines').upsert({
+          const { error } = await supabaseClient.from('maquinas').upsert({
             id: m.id,
-            user_id: currentUser.id,
-            nickname: m.nickname,
-            name: m.name,
-            model: m.model,
-            tonnage: m.tonnage,
-            hourly_rate: m.hourlyRate,
+            usuario_id: currentUser.id,
+            apelido: m.nickname,
+            nome: m.name,
+            modelo: m.model,
+            tonelada: m.tonnage,
+            valor_hora: m.hourlyRate,
             whatsapp: m.whatsapp || ''
           });
           if (!error) setSyncBadge('cloud', 'Nuvem ativa');
@@ -713,25 +758,25 @@
       async function cloudDeleteMachine(id) {
         if (!isCloudUser()) return;
         try {
-          await supabaseClient.from('machines').delete().eq('id', id).eq('user_id', currentUser.id);
+          await supabaseClient.from('maquinas').delete().eq('id', id).eq('usuario_id', currentUser.id);
         } catch (e) {}
       }
 
       async function cloudInsertEntry(entry) {
         if (!isCloudUser()) return;
         try {
-          const { error } = await supabaseClient.from('hour_entries').insert({
+          const { error } = await supabaseClient.from('lancamentos_horimetro').insert({
             id: entry.id,
-            user_id: currentUser.id,
-            machine_id: entry.machineId,
-            machine_nickname: entry.machineNickname,
-            machine_model: entry.machineModel,
-            hourly_rate: entry.hourlyRate,
-            initial_hm: entry.initialHM,
-            final_hm: entry.finalHM,
-            diff_hours: entry.diffHours,
-            total_amount: entry.totalAmount,
-            entry_date: entry.dateISO
+            usuario_id: currentUser.id,
+            maquina_id: entry.machineId,
+            maquina_apelido: entry.machineNickname,
+            maquina_modelo: entry.machineModel,
+            valor_hora: entry.hourlyRate,
+            horimetro_inicial: entry.initialHM,
+            horimetro_final: entry.finalHM,
+            diferenca_horas: entry.diffHours,
+            valor_total: entry.totalAmount,
+            data_lancamento: entry.dateISO
           });
           if (!error) setSyncBadge('cloud', 'Nuvem ativa');
         } catch (e) {}
@@ -740,7 +785,7 @@
       async function cloudDeleteEntries(ids) {
         if (!isCloudUser() || !ids.length) return;
         try {
-          await supabaseClient.from('hour_entries').delete().in('id', ids).eq('user_id', currentUser.id);
+          await supabaseClient.from('lancamentos_horimetro').delete().in('id', ids).eq('usuario_id', currentUser.id);
         } catch (e) {}
       }
 
@@ -752,6 +797,21 @@
       function formatHours(value, decimals = 2) {
         const num = Number.isFinite(value) ? value : 0;
         return num.toFixed(decimals);
+      }
+
+      function formatHoursBase60(value, showSeconds = false) {
+        const num = Number.isFinite(value) && value >= 0 ? value : 0;
+        if (showSeconds) {
+          const totalSec = Math.floor(num * 3600 + 1e-6);
+          const h = Math.floor(totalSec / 3600);
+          const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+          const s = String(totalSec % 60).padStart(2, '0');
+          return `${String(h).padStart(2, '0')}h ${m}m ${s}s`;
+        }
+        const totalMin = Math.round(num * 60);
+        const h = Math.floor(totalMin / 60);
+        const m = String(totalMin % 60).padStart(2, '0');
+        return `${String(h).padStart(2, '0')}h ${m}min`;
       }
 
       function formatHMS(ms) {
@@ -846,7 +906,7 @@
                   </div>
                   <div class="text-right">
                     <span class="text-slate-400 block">Acumulado na folha</span>
-                    <span class="font-mono-num font-semibold text-slate-200 text-sm">${formatHours(machineHours)} h</span>
+                    <span class="font-mono-num font-semibold text-slate-200 text-sm">${formatHoursBase60(machineHours)}</span>
                   </div>
                 </div>
               </div>
@@ -946,9 +1006,9 @@
         const currentHM = state.activeSession.initialHourMeter + elapsedHours;
         const earnings = elapsedHours * machine.hourlyRate;
 
-        document.getElementById('live-initial-value').textContent = formatHours(state.activeSession.initialHourMeter, 2);
+        document.getElementById('live-initial-value').textContent = formatHoursBase60(state.activeSession.initialHourMeter, false);
         document.getElementById('live-start-time').textContent = new Date(state.activeSession.startTimeMs).toLocaleTimeString('pt-BR');
-        document.getElementById('live-current-value').textContent = formatHours(currentHM, 4);
+        document.getElementById('live-current-value').textContent = formatHoursBase60(currentHM, true);
         document.getElementById('live-elapsed-hms').textContent = formatHMS(elapsedMs);
         document.getElementById('live-elapsed-hours').textContent = formatHours(elapsedHours, 4);
         document.getElementById('live-earnings').textContent = formatBRL(earnings);
@@ -979,8 +1039,8 @@
         const elapsedHours = Math.max(0, Date.now() - state.activeSession.startTimeMs) / 3600000;
         const suggestedHM = Number((state.activeSession.initialHourMeter + elapsedHours).toFixed(2));
 
-        document.getElementById('modal-initial-hm').textContent = `${formatHours(state.activeSession.initialHourMeter, 2)} h`;
-        document.getElementById('modal-suggested-hm').textContent = `${formatHours(suggestedHM, 2)} h`;
+        document.getElementById('modal-initial-hm').textContent = `${formatHoursBase60(state.activeSession.initialHourMeter)} (${formatHours(state.activeSession.initialHourMeter, 2)})`;
+        document.getElementById('modal-suggested-hm').textContent = `${formatHoursBase60(suggestedHM)} (${formatHours(suggestedHM, 2)})`;
 
         const inputEl = document.getElementById('modal-final-hm-input');
         inputEl.value = suggestedHM.toFixed(2);
@@ -1007,7 +1067,7 @@
         errEl.classList.add('hidden');
         const diff = Math.max(0, finalVal - state.activeSession.initialHourMeter);
         const amount = diff * machine.hourlyRate;
-        document.getElementById('modal-diff-hours').textContent = `${formatHours(diff, 2)} h`;
+        document.getElementById('modal-diff-hours').textContent = formatHoursBase60(diff);
         document.getElementById('modal-diff-amount').textContent = formatBRL(amount);
         return true;
       }
@@ -1077,7 +1137,7 @@
         const totalHours = filtered.reduce((acc, e) => acc + e.diffHours, 0);
         const totalAmount = filtered.reduce((acc, e) => acc + e.totalAmount, 0);
 
-        document.getElementById('payroll-total-hours').textContent = `${formatHours(totalHours, 2)} h`;
+        document.getElementById('payroll-total-hours').textContent = formatHoursBase60(totalHours);
         document.getElementById('payroll-total-amount').textContent = formatBRL(totalAmount);
         document.getElementById('payroll-total-entries').textContent = String(filtered.length);
 
@@ -1109,7 +1169,7 @@
             </div>
             <p class="text-xs text-slate-400">${escapeHtml(g.model)} • ${formatBRL(g.hourlyRate)}/h</p>
             <div class="pt-2 border-t border-slate-800 flex items-baseline justify-between">
-              <span class="text-sm font-mono-num font-bold text-amber-400">${formatHours(g.hours, 2)} h</span>
+              <span class="text-sm font-mono-num font-bold text-amber-400">${formatHoursBase60(g.hours)}</span>
               <span class="text-base font-mono-num font-bold text-emerald-400">${formatBRL(g.amount)}</span>
             </div>
           </div>
@@ -1136,9 +1196,9 @@
             <tr class="hover:bg-slate-800/40 transition-colors">
               <td class="py-3 px-4 text-xs text-slate-300 whitespace-nowrap">${dateLabel}</td>
               <td class="py-3 px-4 font-medium text-white whitespace-nowrap">${escapeHtml(e.machineNickname)} <span class="text-xs text-slate-400">(${escapeHtml(e.machineModel)})</span></td>
-              <td class="py-3 px-4 text-right font-mono-num text-slate-300">${formatHours(e.initialHM, 2)}</td>
-              <td class="py-3 px-4 text-right font-mono-num text-slate-300">${formatHours(e.finalHM, 2)}</td>
-              <td class="py-3 px-4 text-right font-mono-num font-bold text-amber-400">${formatHours(e.diffHours, 2)} h</td>
+              <td class="py-3 px-4 text-right font-mono-num text-slate-300">${formatHoursBase60(e.initialHM)}</td>
+              <td class="py-3 px-4 text-right font-mono-num text-slate-300">${formatHoursBase60(e.finalHM)}</td>
+              <td class="py-3 px-4 text-right font-mono-num font-bold text-amber-400">${formatHoursBase60(e.diffHours)}</td>
               <td class="py-3 px-4 text-right font-mono-num text-slate-300">${formatBRL(e.hourlyRate)}</td>
               <td class="py-3 px-4 text-right font-mono-num font-bold text-emerald-400">${formatBRL(e.totalAmount)}</td>
               <td class="py-3 px-4 text-center">
@@ -1160,12 +1220,12 @@
         const lines = [
           '*FECHAMENTO DE FOLHA - HORÍMETROPRO*',
           `Período: ${periodLabel}`,
-          `Total de Horas: *${formatHours(totalHours, 2)} h*`,
+          `Total de Horas: *${formatHoursBase60(totalHours)}*`,
           `Total a Receber: *${formatBRL(totalAmount)}*`,
           '----------------------------------------',
           ...filtered.map((e) => {
             const dt = new Date(e.dateISO).toLocaleDateString('pt-BR');
-            return `${dt} | ${e.machineNickname} | ${formatHours(e.initialHM)} -> ${formatHours(e.finalHM)} (${formatHours(e.diffHours)}h) | ${formatBRL(e.totalAmount)}`;
+            return `${dt} | ${e.machineNickname} | ${formatHoursBase60(e.initialHM)} -> ${formatHoursBase60(e.finalHM)} (${formatHoursBase60(e.diffHours)}) | ${formatBRL(e.totalAmount)}`;
           })
         ];
         return lines.join('\n');
@@ -1400,7 +1460,7 @@
         document.getElementById('finish-modal').classList.add('hidden');
         document.getElementById('initial-hourmeter-input').value = finalHM.toFixed(2);
         renderOperation();
-        showToast(`Turno salvo: +${formatHours(diffHours, 2)}h (${formatBRL(totalAmount)})`);
+        showToast(`Turno salvo: +${formatHoursBase60(diffHours)} (${formatBRL(totalAmount)})`);
       });
 
       document.getElementById('payroll-filter-machine').addEventListener('change', renderPayroll);
@@ -1418,7 +1478,7 @@
         const totalAmount = filtered.reduce((acc, e) => acc + e.totalAmount, 0);
         openConfirmModal(
           'Fechar Folha',
-          `Total de ${formatHours(totalHours, 2)} h somando ${formatBRL(totalAmount)}. Deseja limpar os registros exibidos após o fechamento?`,
+          `Total de ${formatHoursBase60(totalHours)} somando ${formatBRL(totalAmount)}. Deseja limpar os registros exibidos após o fechamento?`,
           () => {
             const idsArray = filtered.map((e) => e.id);
             const idsToRemove = new Set(idsArray);
@@ -1556,10 +1616,14 @@
       // --- AUTENTICAÇÃO (SUPABASE AUTH + DEMO LOCAL) ---
       function setAuthTab(tab) {
         const isLogin = tab === 'login';
+        const isForgot = tab === 'forgot';
+        const isRegister = tab === 'register';
         document.getElementById('login-form').classList.toggle('hidden', !isLogin);
-        document.getElementById('register-form').classList.toggle('hidden', isLogin);
+        document.getElementById('register-form').classList.toggle('hidden', !isRegister);
+        document.getElementById('forgot-form').classList.toggle('hidden', !isForgot);
         document.getElementById('login-error').classList.add('hidden');
         document.getElementById('register-error').classList.add('hidden');
+        document.getElementById('forgot-error').classList.add('hidden');
         if (!isLogin) {
           document.getElementById('login-info').classList.add('hidden');
         }
@@ -1779,6 +1843,96 @@
         }
       });
 
+      document.getElementById('btn-forgot-password').addEventListener('click', () => {
+        const typedEmail = document.getElementById('login-email').value.trim();
+        if (typedEmail) document.getElementById('forgot-email').value = typedEmail;
+        document.getElementById('forgot-info').classList.add('hidden');
+        document.getElementById('forgot-error').classList.add('hidden');
+        setAuthTab('forgot');
+      });
+
+      document.getElementById('btn-back-login').addEventListener('click', () => setAuthTab('login'));
+
+      document.getElementById('forgot-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = document.getElementById('forgot-email').value.trim();
+        const errEl = document.getElementById('forgot-error');
+        const infoEl = document.getElementById('forgot-info');
+        const btn = document.getElementById('btn-forgot-submit');
+        errEl.classList.add('hidden');
+        infoEl.classList.add('hidden');
+
+        if (!supabaseClient) {
+          errEl.textContent = 'Cliente Supabase não disponível neste ambiente.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+        try {
+          const redirectUrl = window.location.protocol.startsWith('http')
+            ? window.location.origin + window.location.pathname
+            : undefined;
+          const { error } = await supabaseClient.auth.resetPasswordForEmail(email, redirectUrl ? { redirectTo: redirectUrl } : undefined);
+          if (error) {
+            errEl.textContent = translateAuthError(error.message);
+            errEl.classList.remove('hidden');
+            return;
+          }
+          infoEl.textContent = 'Se este e-mail estiver cadastrado, você receberá um link para redefinir sua senha. Confira também a caixa de spam.';
+          infoEl.classList.remove('hidden');
+          showToast('Link de recuperação enviado!');
+        } catch (err) {
+          errEl.textContent = 'Erro de conexão ao enviar o e-mail de recuperação.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Enviar link de recuperação';
+        }
+      });
+
+      document.getElementById('reset-password-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const pwd = document.getElementById('new-password-input').value;
+        const confirmPwd = document.getElementById('confirm-new-password-input').value;
+        const errEl = document.getElementById('reset-password-error');
+        const btn = document.getElementById('btn-save-new-password');
+        errEl.classList.add('hidden');
+
+        if (pwd.length < 6) {
+          errEl.textContent = 'A nova senha deve ter pelo menos 6 caracteres.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (pwd !== confirmPwd) {
+          errEl.textContent = 'As senhas não coincidem.';
+          errEl.classList.remove('hidden');
+          return;
+        }
+        if (!supabaseClient) return;
+
+        btn.disabled = true;
+        btn.textContent = 'Salvando...';
+        try {
+          const { error } = await supabaseClient.auth.updateUser({ password: pwd });
+          if (error) {
+            errEl.textContent = translateAuthError(error.message);
+            errEl.classList.remove('hidden');
+            return;
+          }
+          document.getElementById('reset-password-modal').classList.add('hidden');
+          document.getElementById('reset-password-form').reset();
+          showToast('Senha atualizada com sucesso!');
+        } catch (err) {
+          errEl.textContent = 'Erro ao atualizar a senha.';
+          errEl.classList.remove('hidden');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Salvar Nova Senha';
+        }
+      });
+
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         window.addEventListener('load', () => {
           navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1788,6 +1942,14 @@
       // Inicialização
       (async function initAuth() {
         if (supabaseClient) {
+          supabaseClient.auth.onAuthStateChange((event, session) => {
+            if (event === 'PASSWORD_RECOVERY') {
+              if (session && session.user) {
+                enterApp(mapSupabaseUser(session.user));
+              }
+              document.getElementById('reset-password-modal').classList.remove('hidden');
+            }
+          });
           try {
             const { data } = await supabaseClient.auth.getSession();
             if (data && data.session && data.session.user) {
