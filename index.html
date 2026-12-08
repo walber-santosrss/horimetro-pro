@@ -40,7 +40,7 @@
               <span id="header-avatar-wrap" class="w-5 h-5 rounded-full bg-slate-800 border border-amber-500/40 overflow-hidden flex items-center justify-center text-[10px] font-bold text-amber-400 shrink-0"></span>
               <span id="header-user-label" class="text-[11px] text-slate-300 group-hover:text-amber-400 leading-tight underline-offset-2 group-hover:underline">Controle de horas e folha de máquinas</span>
             </button>
-            <span id="sync-status-badge" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300"></span>
+            <button id="sync-status-badge" type="button" class="hidden text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 cursor-pointer hover:opacity-90" title="Toque para ver detalhes e sincronizar"></button>
           </div>
         </div>
       </div>
@@ -1027,9 +1027,14 @@
             const oRes = results[2];
 
             if (mRes.error || eRes.error) {
-              setSyncBadge('local', 'Local (tabelas pendentes)');
+              const parts = [];
+              if (mRes.error) parts.push('maquinas: ' + mRes.error.message);
+              if (eRes.error) parts.push('lancamentos_horimetro: ' + eRes.error.message);
+              window._lastSyncError = parts.join(' | ');
+              setSyncBadge('local', 'Local (ver erro)');
               return;
             }
+            window._lastSyncError = '';
             state.machines = (mRes.data || []).map((r) => ({
               id: r.id,
               nickname: r.apelido,
@@ -3077,6 +3082,18 @@
           img.src = String(reader.result || '');
         };
         reader.readAsDataURL(file);
+      });
+
+      document.getElementById('sync-status-badge').addEventListener('click', () => {
+        if (window._lastSyncError) {
+          openConfirmModal(
+            'Detalhes da Sincronização',
+            `Erro retornado pelo Supabase: ${window._lastSyncError}. Deseja tentar sincronizar novamente agora?`,
+            syncFromSupabase
+          );
+        } else {
+          syncFromSupabase();
+        }
       });
 
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
