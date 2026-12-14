@@ -1,7 +1,8 @@
-const CACHE_NAME = 'horimetro-pro-v8';
+const CACHE_NAME = 'horimetro-pro-v13';
 const ASSETS = [
   './',
   './index.html',
+  './privacidade.html',
   './manifest.json',
   './icon-192.png',
   './icon-512.png'
@@ -26,7 +27,7 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
-  if (url.hostname.includes('supabase.co') || url.hostname.includes('github.com') || url.search.includes('code=')) {
+  if (url.pathname.endsWith('/noticias.json') || url.hostname.includes('supabase.co') || url.hostname.includes('github.com') || url.search.includes('code=')) {
     return;
   }
   if (event.request.mode === 'navigate' || url.pathname.endsWith('/index.html') || url.pathname.endsWith('/')) {
