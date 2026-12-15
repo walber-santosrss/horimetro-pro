@@ -902,8 +902,8 @@
             <input id="machine-name" type="text" required placeholder="Ex: Escavadeira" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
           </div>
           <div>
-            <label for="machine-model" class="block text-xs font-medium text-slate-300 mb-1">Modelo *</label>
-            <input id="machine-model" type="text" required placeholder="Ex: HX220L" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
+            <label for="machine-model" class="block text-xs font-medium text-slate-300 mb-1">Modelo (opcional)</label>
+            <input id="machine-model" type="text" placeholder="Ex: Caterpillar 924 ou HX220L" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
           </div>
         </div>
 
@@ -927,10 +927,19 @@
           <div class="flex items-center justify-between mb-1">
             <label for="machine-image" class="block text-xs font-medium text-slate-300">Imagem PNG / Foto (Opcional)</label>
             <button id="btn-search-machine-img" type="button" class="text-[11px] font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer">
-              Buscar PNG online
+              Buscar imagem online
             </button>
           </div>
-          <input id="machine-image" type="text" placeholder="Busca automática pelo modelo ou cole um link" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <input id="machine-image" type="text" placeholder="Busca automática pelo tipo/modelo ou cole um link" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <div id="machine-img-preview-box" class="hidden mt-2 flex items-center justify-between gap-2.5 bg-slate-950 border border-slate-800 rounded-xl p-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <img id="machine-img-preview" src="" alt="Prévia" class="w-11 h-11 rounded-lg object-contain bg-slate-900 border border-slate-800 shrink-0 p-0.5" />
+              <span id="machine-img-status" class="text-[11px] text-slate-300 truncate">Prévia selecionada</span>
+            </div>
+            <button id="btn-cycle-machine-img" type="button" class="hidden shrink-0 text-[11px] font-bold text-amber-400 hover:text-amber-300 px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 cursor-pointer">
+              Trocar foto
+            </button>
+          </div>
         </div>
 
         <button id="btn-save-machine" type="submit" class="w-full mt-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 px-4 rounded-xl text-sm transition-colors shadow-lg shadow-amber-500/15 cursor-pointer">
@@ -1777,22 +1786,149 @@
         return '<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="14" y="42" width="28" height="9" rx="4.5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><rect x="16" y="30" width="24" height="12" rx="3" fill="#f59e0b"/><path d="M20 20h12l4 10H18z" fill="#fbbf24"/><path d="M38 34l12-16 8 10-4 10" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 38l6 4-4 5-5-3z" fill="#94a3b8"/></svg>';
       }
 
-      async function fetchMachinePngFromWeb(queryText) {
-        const q = String(queryText || '').trim();
-        if (!q) return '';
+      let machineImgCandidates = [];
+      let machineImgCandidateIdx = 0;
+
+      function normalizeMachineText(str) {
+        return String(str || '')
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '')
+          .toLowerCase()
+          .trim();
+      }
+
+      function parseMachineImageQuery(rawName, rawModel) {
+        const combined = `${rawName || ''} ${rawModel || ''}`.trim();
+        const norm = normalizeMachineText(combined);
+
+        const typeRules = [
+          { rx: /\b(retroescavadeira|retro)\b/g, en: 'backhoe loader' },
+          { rx: /\b(pa\s*carregadeira|carregadeira)\b/g, en: 'wheel loader' },
+          { rx: /\b(escavadeira\s*hidraulica|escavadeira)\b/g, en: 'hydraulic excavator' },
+          { rx: /\b(motoniveladora|patrol)\b/g, en: 'motor grader' },
+          { rx: /\b(trator\s*de\s*esteira|esteira)\b/g, en: 'bulldozer' },
+          { rx: /\b(trator)\b/g, en: 'tractor' },
+          { rx: /\b(rolo\s*compactador|compactador)\b/g, en: 'road roller compactor' },
+          { rx: /\b(guindaste|munck)\b/g, en: 'mobile crane' },
+          { rx: /\b(caminhao\s*basculante|basculante|cacamba|caminhao)\b/g, en: 'dump truck' },
+        ];
+
+        let typeEn = 'construction machine';
+        for (const r of typeRules) {
+          if (r.rx.test(norm)) {
+            typeEn = r.en;
+            break;
+          }
+        }
+
+        // Remove generic Portuguese machine type words to isolate brand + model
+        let specific = norm
+          .replace(/\b(retroescavadeira|retro|pa\s*carregadeira|carregadeira|escavadeira|hidraulica|motoniveladora|patrol|trator\s*de\s*esteira|trator|rolo\s*compactador|compactador|guindaste|munck|caminhao|basculante|cacamba|maquina|de)\b/g, ' ')
+          .replace(/\s+/g, ' ')
+          .trim();
+
+        return { combined, specific, typeEn };
+      }
+
+      async function queryCommonsImages(searchTerm, limit = 8) {
+        const results = [];
         try {
-          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q + ' excavator OR machine')}&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=240&format=json&origin=*`;
+          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(searchTerm)}&gsrlimit=${limit}&prop=imageinfo&iiprop=url&iiurlwidth=320&format=json&origin=*`;
           const res = await fetch(url);
-          if (!res.ok) return '';
+          if (!res.ok) return results;
           const data = await res.json();
           const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
           for (const p of pages) {
+            const title = (p.title || '').toLowerCase();
+            if (/(logo|flag|map|icon|diagram|emblem|stamp|coat_of_arms)/.test(title)) continue;
             const info = p.imageinfo && p.imageinfo[0];
             const thumb = info && (info.thumburl || info.url);
-            if (thumb && /\.(png|jpg|jpeg|webp)/i.test(thumb)) return thumb;
+            if (thumb && /\.(png|jpg|jpeg|webp)/i.test(thumb)) {
+              results.push(thumb);
+            }
           }
         } catch (e) {}
-        return '';
+        return results;
+      }
+
+      async function queryWikipediaThumb(searchTerm, lang = 'en') {
+        try {
+          const url = `https://${lang}.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch=${encodeURIComponent(searchTerm)}&gsrlimit=3&prop=pageimages&piprop=thumbnail&pithumbsize=320&format=json&origin=*`;
+          const res = await fetch(url);
+          if (!res.ok) return [];
+          const data = await res.json();
+          const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+          return pages
+            .map((p) => p.thumbnail && p.thumbnail.source)
+            .filter((u) => u && /\.(png|jpg|jpeg|webp)/i.test(u));
+        } catch (e) {
+          return [];
+        }
+      }
+
+      async function fetchMachineImageCandidates(rawName, rawModel) {
+        const { specific, typeEn } = parseMachineImageQuery(rawName, rawModel);
+        const candidates = [];
+        const addUnique = (arr) => {
+          for (const u of arr) {
+            if (u && !candidates.includes(u)) candidates.push(u);
+          }
+        };
+
+        if (specific.length >= 2) {
+          // Stage 1: Exact brand + model search
+          const queries = [specific];
+          if (/\bcaterpillar\b/i.test(specific)) {
+            queries.push(specific.replace(/\bcaterpillar\b/gi, 'cat'));
+          }
+          if (!specific.includes(' ')) {
+            queries.push(`${specific} ${typeEn}`);
+          }
+          for (const q of queries) {
+            if (candidates.length >= 6) break;
+            addUnique(await queryCommonsImages(q, 8));
+          }
+          if (candidates.length < 3) {
+            addUnique(await queryWikipediaThumb(`${specific} ${typeEn}`, 'en'));
+            addUnique(await queryWikipediaThumb(specific, 'pt'));
+          }
+        }
+
+        // Stage 2: Generic unbranded machine type fallback
+        if (candidates.length === 0) {
+          addUnique(await queryCommonsImages(`${typeEn} filetype:bitmap`, 8));
+          if (candidates.length === 0) {
+            addUnique(await queryCommonsImages(typeEn, 8));
+          }
+        }
+
+        return {
+          candidates: candidates.slice(0, 6),
+          matchedModel: specific.length >= 2,
+          typeEn,
+        };
+      }
+
+      async function fetchMachinePngFromWeb(rawName, rawModel) {
+        const res = await fetchMachineImageCandidates(rawName, rawModel);
+        return res.candidates[0] || '';
+      }
+
+      function updateMachineImgPreview(url, statusText, totalCandidates) {
+        const box = document.getElementById('machine-img-preview-box');
+        const img = document.getElementById('machine-img-preview');
+        const status = document.getElementById('machine-img-status');
+        const cycleBtn = document.getElementById('btn-cycle-machine-img');
+        if (!box || !img) return;
+        if (url) {
+          img.src = url;
+          if (status) status.textContent = statusText || 'Imagem selecionada';
+          box.classList.remove('hidden');
+          if (cycleBtn) cycleBtn.classList.toggle('hidden', !(totalCandidates > 1));
+        } else {
+          box.classList.add('hidden');
+          if (cycleBtn) cycleBtn.classList.add('hidden');
+        }
       }
 
       function renderMachines() {
@@ -1830,7 +1966,7 @@
                         ${escapeHtml(m.nickname)}
                       </span>
                       <h3 class="text-sm sm:text-base font-bold text-white leading-snug truncate">${escapeHtml(m.name)}</h3>
-                      <p class="text-xs text-slate-400 truncate">${escapeHtml(m.model)} • ${m.tonnage} t</p>
+                      <p class="text-xs text-slate-400 truncate">${m.model ? escapeHtml(m.model) + ' • ' : ''}${m.tonnage} t</p>
                       ${m.whatsapp ? `<p class="text-[11px] text-emerald-400 mt-0.5 font-medium truncate">WhatsApp: ${escapeHtml(m.whatsapp)}</p>` : ''}
                     </div>
                   </div>
@@ -1881,6 +2017,9 @@
         document.getElementById('form-machine-title').innerHTML = '<span class="w-2 h-5 rounded-full bg-amber-500"></span>Adicionar Máquina';
         document.getElementById('btn-save-machine').textContent = 'Cadastrar Máquina';
         document.getElementById('btn-cancel-edit').classList.add('hidden');
+        machineImgCandidates = [];
+        machineImgCandidateIdx = 0;
+        updateMachineImgPreview('', '', 0);
       }
 
       // --- TELA 4: EQUIPE / OPERADORES ---
@@ -2486,20 +2625,38 @@
         closeMachineModal();
       });
       document.getElementById('btn-search-machine-img').addEventListener('click', async () => {
-        const q = `${document.getElementById('machine-name').value.trim()} ${document.getElementById('machine-model').value.trim()}`.trim();
-        if (!q) {
-          showToast('Digite o Nome e o Modelo da máquina primeiro.');
+        const rawName = document.getElementById('machine-name').value.trim();
+        const rawModel = document.getElementById('machine-model').value.trim();
+        if (!rawName && !rawModel) {
+          showToast('Digite pelo menos o Nome/Tipo da máquina primeiro.');
           return;
         }
         showToast('Buscando imagem...');
-        const found = await fetchMachinePngFromWeb(q);
-        if (found) {
-          document.getElementById('machine-image').value = found;
+        const res = await fetchMachineImageCandidates(rawName, rawModel);
+        machineImgCandidates = res.candidates;
+        machineImgCandidateIdx = 0;
+        if (machineImgCandidates.length > 0) {
+          const chosen = machineImgCandidates[0];
+          document.getElementById('machine-image').value = chosen;
+          const label = res.matchedModel ? 'Foto do modelo (1/' + machineImgCandidates.length + ')' : 'Foto do tipo (1/' + machineImgCandidates.length + ')';
+          updateMachineImgPreview(chosen, label, machineImgCandidates.length);
           showToast('Imagem encontrada!');
         } else {
-          showToast('Nenhuma foto exata encontrada — será usado o ícone da máquina.');
+          updateMachineImgPreview('', '', 0);
+          showToast('Nenhuma foto encontrada — será usado o ícone da máquina.');
         }
       });
+
+      const cycleMachineImgBtn = document.getElementById('btn-cycle-machine-img');
+      if (cycleMachineImgBtn) {
+        cycleMachineImgBtn.addEventListener('click', () => {
+          if (machineImgCandidates.length <= 1) return;
+          machineImgCandidateIdx = (machineImgCandidateIdx + 1) % machineImgCandidates.length;
+          const chosen = machineImgCandidates[machineImgCandidateIdx];
+          document.getElementById('machine-image').value = chosen;
+          updateMachineImgPreview(chosen, `Opção ${machineImgCandidateIdx + 1}/${machineImgCandidates.length}`, machineImgCandidates.length);
+        });
+      }
 
       document.getElementById('machine-form').addEventListener('submit', async (e) => {
         e.preventDefault();
@@ -2512,13 +2669,13 @@
         const whatsapp = document.getElementById('machine-whatsapp').value.trim();
         let imageUrl = document.getElementById('machine-image').value.trim();
 
-        if (!nickname || !name || !model || !Number.isFinite(tonnage) || !Number.isFinite(hourlyRate)) {
-          showToast('Preencha todos os campos corretamente.');
+        if (!nickname || !name || !Number.isFinite(tonnage) || !Number.isFinite(hourlyRate)) {
+          showToast('Preencha todos os campos obrigatórios corretamente.');
           return;
         }
 
         if (!imageUrl) {
-          imageUrl = await fetchMachinePngFromWeb(`${name} ${model}`);
+          imageUrl = await fetchMachinePngFromWeb(name, model);
         }
 
         if (id) {
