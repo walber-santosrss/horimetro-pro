@@ -1,11 +1,36 @@
-const CACHE_NAME = 'horimetro-pro-v15';
+const CACHE_NAME = 'horimetro-pro-v16';
 const ASSETS = [
   './',
   './index.html',
   './privacidade.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './maquinas/caminhao_articulado.png',
+  './maquinas/caminhao_basculante.png',
+  './maquinas/caminhao_comboio.png',
+  './maquinas/caminhao_fora_estrada.png',
+  './maquinas/caminhao_munck.png',
+  './maquinas/caminhao_pipa.png',
+  './maquinas/caminhao_prancha.png',
+  './maquinas/empilhadeira.png',
+  './maquinas/escavadeira.png',
+  './maquinas/escavadeira_pneus.png',
+  './maquinas/fresadora.png',
+  './maquinas/guindaste.png',
+  './maquinas/harvester_florestal.png',
+  './maquinas/minicarregadeira.png',
+  './maquinas/miniescavadeira.png',
+  './maquinas/pa_carregadeira.png',
+  './maquinas/patrol.png',
+  './maquinas/perfuratriz.png',
+  './maquinas/plataforma_elevatoria.png',
+  './maquinas/retroescavadeira.png',
+  './maquinas/rolo_compactador.png',
+  './maquinas/telehandler.png',
+  './maquinas/trator_agricola.png',
+  './maquinas/trator_esteira.png',
+  './maquinas/vibroacabadora.png'
 ];
 
 self.addEventListener('install', (event) => {
