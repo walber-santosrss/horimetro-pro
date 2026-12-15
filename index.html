@@ -469,72 +469,24 @@
 
   <!-- Conteúdo Principal -->
   <main id="app-main" class="hidden flex-1 max-w-5xl w-full mx-auto safe-main py-6">
-    <!-- TELA 1: CADASTRO E SELEÇÃO DE MÁQUINAS -->
-    <section id="view-machines" class="space-y-6">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <!-- Formulário de Nova Máquina -->
-        <div class="lg:col-span-5 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
-          <div class="flex items-center justify-between mb-4">
-            <h2 id="form-machine-title" class="text-base font-bold text-white flex items-center gap-2">
-              <span class="w-2 h-5 rounded-full bg-amber-500"></span>
-              Adicionar Máquina
-            </h2>
-            <button id="btn-cancel-edit" type="button" class="hidden text-xs text-slate-400 hover:text-white underline cursor-pointer">
-              Cancelar edição
-            </button>
-          </div>
-
-          <form id="machine-form" class="space-y-3.5">
-            <input type="hidden" id="machine-id" value="" />
-
-            <div>
-              <label for="machine-nickname" class="block text-xs font-medium text-slate-300 mb-1">Apelido da Máquina *</label>
-              <input id="machine-nickname" type="text" required placeholder="Ex: Bruta 01" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="machine-name" class="block text-xs font-medium text-slate-300 mb-1">Nome / Tipo *</label>
-                <input id="machine-name" type="text" required placeholder="Ex: Escavadeira" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
-              </div>
-              <div>
-                <label for="machine-model" class="block text-xs font-medium text-slate-300 mb-1">Modelo *</label>
-                <input id="machine-model" type="text" required placeholder="Ex: CAT 320D" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
-              </div>
-            </div>
-
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label for="machine-tonnage" class="block text-xs font-medium text-slate-300 mb-1">Tonelada (t) *</label>
-                <input id="machine-tonnage" type="number" step="0.1" min="0.1" required placeholder="Ex: 20" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
-              </div>
-              <div>
-                <label for="machine-rate" class="block text-xs font-medium text-slate-300 mb-1">Valor da Hora (R$) *</label>
-                <input id="machine-rate" type="number" step="0.01" min="0.01" required placeholder="Ex: 280.00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
-              </div>
-            </div>
-
-            <div>
-              <label for="machine-whatsapp" class="block text-xs font-medium text-slate-300 mb-1">WhatsApp para Contato / Folha (opcional)</label>
-              <input id="machine-whatsapp" type="tel" placeholder="Ex: (94) 99999-9999" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
-            </div>
-
-            <button id="btn-save-machine" type="submit" class="w-full mt-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 px-4 rounded-xl text-sm transition-colors shadow-lg shadow-amber-500/15 cursor-pointer">
-              Cadastrar Máquina
-            </button>
-          </form>
+    <!-- TELA 1: SELEÇÃO LIMPA DE MÁQUINAS + BOTÃO CADASTRAR -->
+    <section id="view-machines" class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-amber-500"></span>
+            Máquinas Cadastradas
+          </h2>
+          <span id="machines-count" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">0 máquinas</span>
         </div>
 
-        <!-- Lista de Máquinas -->
-        <div class="lg:col-span-7 space-y-4">
-          <div class="flex items-center justify-between">
-            <h2 class="text-base font-bold text-white">Máquinas Cadastradas</h2>
-            <span id="machines-count" class="text-xs font-medium px-2.5 py-1 rounded-full bg-slate-800 text-slate-300">0 máquinas</span>
-          </div>
-
-          <div id="machines-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
-        </div>
+        <button id="btn-open-machine-modal" type="button" class="w-full sm:w-auto bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-3 px-5 rounded-2xl text-sm transition-colors shadow-lg shadow-amber-500/20 cursor-pointer flex items-center justify-center gap-2">
+          <span class="text-lg leading-none">+</span>
+          <span>Cadastrar Máquina</span>
+        </button>
       </div>
+
+      <div id="machines-list" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
     </section>
 
     <!-- TELA 2: HORÍMETRO E GANHO EM TEMPO REAL -->
@@ -864,51 +816,39 @@
       </div>
 
       <div id="info-articles-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
-
-      <div class="space-y-3 pt-2 border-t border-slate-800">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
-            <span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Patrocinado</span>
-            Ofertas e Peças para Linha Amarela
-          </h3>
-        </div>
-        <div id="info-offers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
-      </div>
     </section>
   </main>
 
-  <!-- Banner Rotativo de Afiliados (Destaque Limpo / Não Intrusivo) -->
-  <section id="affiliate-banner-bar" class="hidden max-w-5xl w-full mx-auto safe-main pb-3" aria-label="Ofertas e parceiros">
-    <div class="bg-slate-900/95 border border-slate-700/80 rounded-2xl p-3.5 sm:p-4 shadow-xl">
-      <div id="affiliate-banner-content" class="flex items-center gap-3.5 sm:gap-4 transition-opacity duration-300">
-        <div class="banner-thumb-box w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+  <!-- Banner Fixo de Rodapé (Largura Total) -->
+  <section id="affiliate-banner-bar" class="hidden fixed bottom-0 left-0 right-0 z-30 w-full bg-slate-900/95 border-t border-slate-700/90 backdrop-blur-md shadow-2xl" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);" aria-label="Ofertas e parceiros">
+    <div class="max-w-5xl mx-auto px-3 sm:px-5 pt-2.5 pb-1">
+      <div id="affiliate-banner-content" class="flex items-center gap-3 sm:gap-4 transition-opacity duration-300">
+        <div class="banner-thumb-box w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
           <img id="banner-img" src="" alt="" class="hidden w-full h-full object-cover transition-opacity duration-300" />
-          <span id="banner-fallback-icon" class="text-xs sm:text-sm font-extrabold tracking-tight text-amber-400 px-2 text-center leading-tight">OFERTA</span>
+          <span id="banner-fallback-icon" class="text-xs font-extrabold tracking-tight text-amber-400 px-1.5 text-center leading-tight">OFERTA</span>
         </div>
-        <div class="min-w-0 flex-1 space-y-1">
-          <div class="flex items-center justify-between gap-2">
-            <div class="flex items-center gap-1.5 flex-wrap">
-              <span class="text-[10px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Patrocinado</span>
-              <span id="banner-store" class="text-xs font-bold text-amber-400 truncate">Shopee</span>
-              <span id="banner-demo-tag" class="hidden text-[10px] text-slate-500">• Modelo</span>
-            </div>
-            <button id="btn-hide-banner" type="button" class="p-1 text-slate-500 hover:text-slate-300 text-lg leading-none cursor-pointer shrink-0" title="Ocultar nesta sessão" aria-label="Ocultar banner">&times;</button>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Patrocinado</span>
+            <span id="banner-store" class="text-[11px] font-bold text-amber-400 truncate">Shopee</span>
+            <span id="banner-demo-tag" class="hidden text-[10px] text-slate-500">• Modelo</span>
           </div>
-          <p id="banner-title" class="text-sm sm:text-base font-bold text-white leading-snug line-clamp-2">Ofertas para oficina e obra</p>
-          <p id="banner-subtitle" class="text-xs text-slate-400 truncate">Confira promoções selecionadas</p>
-          <div class="pt-1">
-            <a id="banner-cta" href="https://shopee.com.br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-2 rounded-xl transition-colors whitespace-nowrap shadow-md shadow-amber-500/20">
-              Ver Oferta
-            </a>
-          </div>
+          <p id="banner-title" class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">Ofertas para oficina e obra</p>
+          <p id="banner-subtitle" class="text-[11px] text-slate-400 truncate">Confira promoções selecionadas</p>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <a id="banner-cta" href="https://shopee.com.br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-colors whitespace-nowrap shadow-md shadow-amber-500/20">
+            Ver Oferta
+          </a>
+          <button id="btn-hide-banner" type="button" class="p-1 text-slate-500 hover:text-slate-300 text-lg leading-none cursor-pointer" title="Ocultar nesta sessão" aria-label="Ocultar banner">&times;</button>
         </div>
       </div>
-      <div id="banner-dots" class="flex items-center justify-center gap-1.5 mt-3"></div>
+      <div id="banner-dots" class="flex items-center justify-center gap-1.5 mt-1.5"></div>
     </div>
   </section>
 
   <!-- Barra de Backup Local (JSON) -->
-  <footer id="app-footer" class="hidden max-w-5xl w-full mx-auto safe-footer">
+  <footer id="app-footer" class="hidden max-w-5xl w-full mx-auto safe-footer pb-28 sm:pb-32">
     <div class="bg-slate-900/80 border border-slate-800 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
       <div>
         <p class="text-xs font-semibold text-slate-200">Backup Local dos Dados</p>
@@ -931,6 +871,74 @@
       </div>
     </div>
   </footer>
+
+  <!-- Modal: Cadastrar / Editar Máquina -->
+  <div id="machine-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center safe-modal overflow-y-auto">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 id="form-machine-title" class="text-base font-bold text-white flex items-center gap-2">
+          <span class="w-2 h-5 rounded-full bg-amber-500"></span>
+          Adicionar Máquina
+        </h2>
+        <div class="flex items-center gap-3">
+          <button id="btn-cancel-edit" type="button" class="hidden text-xs text-slate-400 hover:text-white underline cursor-pointer">
+            Cancelar edição
+          </button>
+          <button id="btn-close-machine-modal" type="button" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
+        </div>
+      </div>
+
+      <form id="machine-form" class="space-y-3.5">
+        <input type="hidden" id="machine-id" value="" />
+
+        <div>
+          <label for="machine-nickname" class="block text-xs font-medium text-slate-300 mb-1">Apelido da Máquina *</label>
+          <input id="machine-nickname" type="text" required placeholder="Ex: Bruta 01" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="machine-name" class="block text-xs font-medium text-slate-300 mb-1">Nome / Tipo *</label>
+            <input id="machine-name" type="text" required placeholder="Ex: Escavadeira" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="machine-model" class="block text-xs font-medium text-slate-300 mb-1">Modelo *</label>
+            <input id="machine-model" type="text" required placeholder="Ex: HX220L" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="machine-tonnage" class="block text-xs font-medium text-slate-300 mb-1">Tonelada (t) *</label>
+            <input id="machine-tonnage" type="number" step="0.1" min="0.1" required placeholder="Ex: 22" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
+          </div>
+          <div>
+            <label for="machine-rate" class="block text-xs font-medium text-slate-300 mb-1">Valor da Hora (R$) *</label>
+            <input id="machine-rate" type="number" step="0.01" min="0.01" required placeholder="Ex: 280.00" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500" />
+          </div>
+        </div>
+
+        <div>
+          <label for="machine-whatsapp" class="block text-xs font-medium text-slate-300 mb-1">WhatsApp para Contato / Folha (opcional)</label>
+          <input id="machine-whatsapp" type="tel" placeholder="Ex: (94) 99999-9999" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500" />
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="machine-image" class="block text-xs font-medium text-slate-300">Imagem PNG / Foto (Opcional)</label>
+            <button id="btn-search-machine-img" type="button" class="text-[11px] font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer">
+              Buscar PNG online
+            </button>
+          </div>
+          <input id="machine-image" type="text" placeholder="Busca automática pelo modelo ou cole um link" class="w-full bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+
+        <button id="btn-save-machine" type="submit" class="w-full mt-2 bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 px-4 rounded-xl text-sm transition-colors shadow-lg shadow-amber-500/15 cursor-pointer">
+          Cadastrar Máquina
+        </button>
+      </form>
+    </div>
+  </div>
 
   <!-- Modal: Finalizar Hora (Sugestão ou Entrada Manual) -->
   <div id="finish-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center safe-modal overflow-y-auto">
@@ -1751,7 +1759,42 @@
         return state.machines.find((m) => m.id === id) || null;
       }
 
-      // --- TELA 1: MÁQUINAS ---
+      // --- TELA 1: MÁQUINAS (ÍCONES PNG/SVG + MODAL) ---
+      function getMachineFallbackSvg(name = '', model = '') {
+        const key = `${name} ${model}`.toLowerCase();
+        if (key.includes('retro')) {
+          return '<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="18" y="32" width="24" height="12" rx="3" fill="#f59e0b"/><path d="M22 20h14l4 12H20z" fill="#fbbf24"/><path d="M42 36l12-12 6 8-4 8" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M18 38H8l-4-8" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round"/><circle cx="20" cy="48" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><circle cx="40" cy="48" r="6" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/></svg>';
+        }
+        if (key.includes('carregadeira') || key.includes('pá ') || key.includes('pa ')) {
+          return '<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="24" y="28" width="24" height="14" rx="3" fill="#f59e0b"/><path d="M28 18h14l4 10H26z" fill="#fbbf24"/><path d="M24 34L10 38l-4 10h12" stroke="#f59e0b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="47" r="5.5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><circle cx="44" cy="47" r="5.5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/></svg>';
+        }
+        if (key.includes('patrol') || key.includes('motoniveladora')) {
+          return '<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="14" y="30" width="32" height="10" rx="2" fill="#f59e0b"/><path d="M32 18h12l2 12H30z" fill="#fbbf24"/><path d="M24 40l6 7h-8z" fill="#94a3b8"/><circle cx="14" cy="47" r="4.5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><circle cx="38" cy="47" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><circle cx="50" cy="47" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/></svg>';
+        }
+        if (key.includes('caminh') || key.includes('caçamba') || key.includes('basculante')) {
+          return '<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><path d="M8 22h28l4 18H8z" fill="#f59e0b"/><path d="M40 26h12l4 8v6H40z" fill="#fbbf24"/><circle cx="16" cy="46" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><circle cx="28" cy="46" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><circle cx="48" cy="46" r="5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/></svg>';
+        }
+        return '<svg viewBox="0 0 64 64" class="w-12 h-12" fill="none"><rect x="14" y="42" width="28" height="9" rx="4.5" fill="#1e293b" stroke="#94a3b8" stroke-width="2.5"/><rect x="16" y="30" width="24" height="12" rx="3" fill="#f59e0b"/><path d="M20 20h12l4 10H18z" fill="#fbbf24"/><path d="M38 34l12-16 8 10-4 10" stroke="#f59e0b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M52 38l6 4-4 5-5-3z" fill="#94a3b8"/></svg>';
+      }
+
+      async function fetchMachinePngFromWeb(queryText) {
+        const q = String(queryText || '').trim();
+        if (!q) return '';
+        try {
+          const url = `https://commons.wikimedia.org/w/api.php?action=query&generator=search&gsrnamespace=6&gsrsearch=${encodeURIComponent(q + ' excavator OR machine')}&gsrlimit=5&prop=imageinfo&iiprop=url&iiurlwidth=240&format=json&origin=*`;
+          const res = await fetch(url);
+          if (!res.ok) return '';
+          const data = await res.json();
+          const pages = data && data.query && data.query.pages ? Object.values(data.query.pages) : [];
+          for (const p of pages) {
+            const info = p.imageinfo && p.imageinfo[0];
+            const thumb = info && (info.thumburl || info.url);
+            if (thumb && /\.(png|jpg|jpeg|webp)/i.test(thumb)) return thumb;
+          }
+        } catch (e) {}
+        return '';
+      }
+
       function renderMachines() {
         const listEl = document.getElementById('machines-list');
         const countEl = document.getElementById('machines-count');
@@ -1776,15 +1819,22 @@
             <div class="bg-slate-900 border ${isActive ? 'border-emerald-500/60' : 'border-slate-800'} rounded-2xl p-4 flex flex-col justify-between gap-3 shadow-md hover:border-slate-700 transition-colors">
               <div>
                 <div class="flex items-start justify-between gap-2">
-                  <div>
-                    <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 mb-1">
-                      ${escapeHtml(m.nickname)}
-                    </span>
-                    <h3 class="text-base font-bold text-white leading-snug">${escapeHtml(m.name)}</h3>
-                    <p class="text-xs text-slate-400">${escapeHtml(m.model)} • ${m.tonnage} t</p>
-                    ${m.whatsapp ? `<p class="text-[11px] text-emerald-400 mt-0.5 font-medium">WhatsApp: ${escapeHtml(m.whatsapp)}</p>` : ''}
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-14 h-14 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0">
+                      ${m.imageUrl
+                        ? `<img src="${escapeHtml(m.imageUrl)}" alt="${escapeHtml(m.model)}" class="w-full h-full object-contain p-1" />`
+                        : getMachineFallbackSvg(m.name, m.model)}
+                    </div>
+                    <div class="min-w-0">
+                      <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 mb-1">
+                        ${escapeHtml(m.nickname)}
+                      </span>
+                      <h3 class="text-sm sm:text-base font-bold text-white leading-snug truncate">${escapeHtml(m.name)}</h3>
+                      <p class="text-xs text-slate-400 truncate">${escapeHtml(m.model)} • ${m.tonnage} t</p>
+                      ${m.whatsapp ? `<p class="text-[11px] text-emerald-400 mt-0.5 font-medium truncate">WhatsApp: ${escapeHtml(m.whatsapp)}</p>` : ''}
+                    </div>
                   </div>
-                  ${isActive ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">Ativa</span>' : ''}
+                  ${isActive ? '<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 shrink-0">Ativa</span>' : ''}
                 </div>
 
                 <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs">
@@ -2421,7 +2471,37 @@
         }
       });
 
-      document.getElementById('machine-form').addEventListener('submit', (e) => {
+      function openMachineModal() {
+        document.getElementById('machine-modal').classList.remove('hidden');
+      }
+      function closeMachineModal() {
+        document.getElementById('machine-modal').classList.add('hidden');
+      }
+      document.getElementById('btn-open-machine-modal').addEventListener('click', () => {
+        resetMachineForm();
+        openMachineModal();
+      });
+      document.getElementById('btn-close-machine-modal').addEventListener('click', () => {
+        resetMachineForm();
+        closeMachineModal();
+      });
+      document.getElementById('btn-search-machine-img').addEventListener('click', async () => {
+        const q = `${document.getElementById('machine-name').value.trim()} ${document.getElementById('machine-model').value.trim()}`.trim();
+        if (!q) {
+          showToast('Digite o Nome e o Modelo da máquina primeiro.');
+          return;
+        }
+        showToast('Buscando imagem...');
+        const found = await fetchMachinePngFromWeb(q);
+        if (found) {
+          document.getElementById('machine-image').value = found;
+          showToast('Imagem encontrada!');
+        } else {
+          showToast('Nenhuma foto exata encontrada — será usado o ícone da máquina.');
+        }
+      });
+
+      document.getElementById('machine-form').addEventListener('submit', async (e) => {
         e.preventDefault();
         const id = document.getElementById('machine-id').value;
         const nickname = document.getElementById('machine-nickname').value.trim();
@@ -2430,10 +2510,15 @@
         const tonnage = parseFloat(document.getElementById('machine-tonnage').value);
         const hourlyRate = parseFloat(document.getElementById('machine-rate').value);
         const whatsapp = document.getElementById('machine-whatsapp').value.trim();
+        let imageUrl = document.getElementById('machine-image').value.trim();
 
         if (!nickname || !name || !model || !Number.isFinite(tonnage) || !Number.isFinite(hourlyRate)) {
           showToast('Preencha todos os campos corretamente.');
           return;
+        }
+
+        if (!imageUrl) {
+          imageUrl = await fetchMachinePngFromWeb(`${name} ${model}`);
         }
 
         if (id) {
@@ -2445,6 +2530,7 @@
             target.tonnage = tonnage;
             target.hourlyRate = hourlyRate;
             target.whatsapp = whatsapp;
+            target.imageUrl = imageUrl;
             cloudUpsertMachine(target);
             showToast(`Máquina "${nickname}" atualizada!`);
           }
@@ -2456,7 +2542,8 @@
             model,
             tonnage,
             hourlyRate,
-            whatsapp
+            whatsapp,
+            imageUrl
           };
           state.machines.push(newMachine);
           state.selectedMachineId = newMachine.id;
@@ -2466,6 +2553,7 @@
 
         saveState();
         resetMachineForm();
+        closeMachineModal();
         renderMachines();
       });
 
@@ -2496,6 +2584,8 @@
           document.getElementById('machine-tonnage').value = machine.tonnage;
           document.getElementById('machine-rate').value = machine.hourlyRate;
           document.getElementById('machine-whatsapp').value = machine.whatsapp || '';
+          document.getElementById('machine-image').value = machine.imageUrl || '';
+          openMachineModal();
           document.getElementById('form-machine-title').innerHTML = '<span class="w-2 h-5 rounded-full bg-amber-500"></span>Editar Máquina';
           document.getElementById('btn-save-machine').textContent = 'Salvar Alterações';
           document.getElementById('btn-cancel-edit').classList.remove('hidden');
@@ -3160,8 +3250,8 @@
         if (btnBannersMgr) btnBannersMgr.classList.add('hidden');
         checkAdminBannerAccess(user);
         const isTeamOp = user.role === 'operador';
-        const machineFormCard = document.querySelector('#view-machines .lg\\:col-span-5');
-        if (machineFormCard) machineFormCard.classList.toggle('hidden', isTeamOp);
+        const btnOpenMachineModal = document.getElementById('btn-open-machine-modal');
+        if (btnOpenMachineModal) btnOpenMachineModal.classList.toggle('hidden', isTeamOp);
         document.getElementById('btn-close-payroll').classList.toggle('hidden', isTeamOp);
         document.getElementById('nav-live-dot').classList.toggle('hidden', !state.activeSession);
         switchView('machines');
@@ -4016,7 +4106,8 @@
               title: item.title || 'Notícia Linha Amarela',
               summary: item.source ? `${item.source}${item.published ? ' • ' + item.published : ''}` : (item.published || 'Atualizado automaticamente'),
               details: item.summary || '',
-              link: item.link || ''
+              link: item.link || '',
+              image: item.image || ''
             }));
             if (currentView === 'info') {
               renderLinhaAmarelaView();
@@ -4028,77 +4119,96 @@
       function renderLinhaAmarelaView() {
         loadLiveLinhaAmarelaNews();
         const grid = document.getElementById('info-articles-grid');
-        if (grid) {
-          grid.innerHTML = '';
-          const allPosts = [...liveNewsPosts, ...LINHA_AMARELA_POSTS];
-          const filtered = activeInfoCategory === 'Todas'
-            ? allPosts
-            : allPosts.filter((p) => p.cat === activeInfoCategory);
+        if (!grid) return;
+        grid.innerHTML = '';
 
-          if (!filtered.length) {
-            grid.innerHTML = '<div class="md:col-span-2 text-center text-xs text-slate-400 bg-slate-900 border border-slate-800 rounded-2xl p-6">Nenhuma notícia carregada ainda nesta categoria. Quando o robô do GitHub Actions rodar, as notícias aparecerão aqui automaticamente.</div>';
-          }
-
-          filtered.forEach((post) => {
-            const card = document.createElement('article');
-            card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5 shadow-lg';
-            const badgeClass = post.cat === 'Notícias'
-              ? 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
-              : 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30';
-            if (post.link) {
-              card.innerHTML = `
-                <div class="flex items-center justify-between gap-2">
-                  <span class="${badgeClass}">${escapeHtml(post.cat)}</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(post.title)}</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(post.summary)}</p>
-                <a href="${escapeHtml(post.link)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-emerald-400 hover:underline">Ler notícia completa &nearr;</a>
-              `;
-            } else {
-              card.innerHTML = `
-                <div class="flex items-center justify-between gap-2">
-                  <span class="${badgeClass}">${escapeHtml(post.cat)}</span>
-                </div>
-                <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(post.title)}</h3>
-                <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(post.summary)}</p>
-                <div class="info-post-details hidden bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 leading-relaxed">${escapeHtml(post.details)}</div>
-                <button type="button" class="info-expand-btn text-xs font-bold text-amber-400 hover:underline cursor-pointer">Ler guia completo &rsaquo;</button>
-              `;
-              const expandBtn = card.querySelector('.info-expand-btn');
-              const detailsBox = card.querySelector('.info-post-details');
-              expandBtn.addEventListener('click', () => {
-                const isHidden = detailsBox.classList.contains('hidden');
-                detailsBox.classList.toggle('hidden', !isHidden);
-                expandBtn.innerHTML = isHidden ? 'Recolher guia &lsaquo;' : 'Ler guia completo &rsaquo;';
-              });
-            }
-            grid.appendChild(card);
-          });
+        const mixedPosts = [];
+        const maxLen = Math.max(liveNewsPosts.length, LINHA_AMARELA_POSTS.length);
+        for (let i = 0; i < maxLen; i++) {
+          if (liveNewsPosts[i]) mixedPosts.push(liveNewsPosts[i]);
+          if (LINHA_AMARELA_POSTS[i]) mixedPosts.push(LINHA_AMARELA_POSTS[i]);
         }
 
-        const offersGrid = document.getElementById('info-offers-grid');
-        if (offersGrid) {
-          offersGrid.innerHTML = '';
-          const list = (affiliateBanners && affiliateBanners.length) ? affiliateBanners : DEFAULT_AFFILIATE_BANNERS;
-          list.forEach((item) => {
-            const imgs = parseBannerImages(item.imagens || item.imagem_url);
-            const firstImg = imgs[0] || '';
-            const card = document.createElement('div');
-            card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-3.5 flex items-center gap-3 shadow-md';
-            const thumbHtml = firstImg
-              ? `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(item.titulo)}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-950 border border-slate-800" />`
-              : `<div class="w-16 h-16 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-[11px] font-extrabold text-amber-400 shrink-0 text-center px-1">${escapeHtml((item.loja || 'OFERTA').slice(0, 8).toUpperCase())}</div>`;
+        const filtered = activeInfoCategory === 'Todas'
+          ? mixedPosts
+          : mixedPosts.filter((p) => p.cat === activeInfoCategory);
+
+        const offersList = (affiliateBanners && affiliateBanners.length) ? affiliateBanners : DEFAULT_AFFILIATE_BANNERS;
+        let offerCursor = 0;
+
+        if (!filtered.length) {
+          grid.innerHTML = '<div class="md:col-span-2 text-center text-xs text-slate-400 bg-slate-900 border border-slate-800 rounded-2xl p-6">Nenhuma notícia carregada ainda nesta categoria. Quando o robô do GitHub Actions rodar, as notícias aparecerão aqui automaticamente.</div>';
+        }
+
+        const appendOfferCard = (item) => {
+          const imgs = parseBannerImages(item.imagens || item.imagem_url);
+          const firstImg = imgs[0] || '';
+          const card = document.createElement('div');
+          card.className = 'bg-slate-900 border border-amber-500/30 rounded-2xl p-4 flex items-center justify-between gap-3.5 shadow-lg';
+          const thumbHtml = firstImg
+            ? `<img src="${escapeHtml(firstImg)}" alt="${escapeHtml(item.titulo)}" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-slate-950 border border-slate-800" />`
+            : `<div class="w-20 h-20 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-xs font-extrabold text-amber-400 shrink-0 text-center px-1">${escapeHtml((item.loja || 'OFERTA').slice(0, 8).toUpperCase())}</div>`;
+          card.innerHTML = `
+            <div class="min-w-0 flex-1 space-y-1.5">
+              <span class="inline-block text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">Patrocinado • ${escapeHtml(item.loja || 'Oferta')}</span>
+              <h3 class="text-sm font-bold text-white line-clamp-2 leading-snug">${escapeHtml(item.titulo)}</h3>
+              <a href="${escapeHtml(item.link_afiliado || '#')}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-1.5 rounded-xl transition-colors">Ver Oferta</a>
+            </div>
+            ${thumbHtml}
+          `;
+          grid.appendChild(card);
+        };
+
+        filtered.forEach((post) => {
+          const card = document.createElement('article');
+          card.className = 'bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-2.5 shadow-lg';
+          const badgeClass = post.cat === 'Notícias'
+            ? 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-300 border border-emerald-500/30'
+            : 'text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-500/30';
+          const postThumb = post.image
+            ? `<img src="${escapeHtml(post.image)}" alt="" class="w-20 h-20 rounded-xl object-cover shrink-0 bg-slate-950 border border-slate-800" />`
+            : `<div class="w-20 h-20 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center shrink-0">${getMachineFallbackSvg(post.title, post.cat)}</div>`;
+
+          if (post.link) {
             card.innerHTML = `
-              ${thumbHtml}
-              <div class="min-w-0 flex-1 space-y-1">
-                <span class="text-[10px] font-bold text-amber-400">${escapeHtml(item.loja || 'Oferta')}</span>
-                <p class="text-xs font-bold text-white line-clamp-2 leading-snug">${escapeHtml(item.titulo)}</p>
-                <a href="${escapeHtml(item.link_afiliado || '#')}" target="_blank" rel="noopener noreferrer" class="inline-block bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-[11px] px-3 py-1 rounded-lg transition-colors">Ver Oferta</a>
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <span class="${badgeClass}">${escapeHtml(post.cat)}</span>
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(post.title)}</h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(post.summary)}</p>
+                  <a href="${escapeHtml(post.link)}" target="_blank" rel="noopener noreferrer" class="inline-block text-xs font-bold text-emerald-400 hover:underline pt-0.5">Ler notícia completa &nearr;</a>
+                </div>
+                ${postThumb}
               </div>
             `;
-            offersGrid.appendChild(card);
-          });
-        }
+          } else {
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-3">
+                <div class="min-w-0 flex-1 space-y-1.5">
+                  <span class="${badgeClass}">${escapeHtml(post.cat)}</span>
+                  <h3 class="text-sm sm:text-base font-bold text-white leading-snug">${escapeHtml(post.title)}</h3>
+                  <p class="text-xs text-slate-400 leading-relaxed">${escapeHtml(post.summary)}</p>
+                </div>
+                ${postThumb}
+              </div>
+              <div class="info-post-details hidden bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 leading-relaxed">${escapeHtml(post.details)}</div>
+              <button type="button" class="info-expand-btn text-xs font-bold text-amber-400 hover:underline cursor-pointer">Ler guia completo &rsaquo;</button>
+            `;
+            const expandBtn = card.querySelector('.info-expand-btn');
+            const detailsBox = card.querySelector('.info-post-details');
+            expandBtn.addEventListener('click', () => {
+              const isHidden = detailsBox.classList.contains('hidden');
+              detailsBox.classList.toggle('hidden', !isHidden);
+              expandBtn.innerHTML = isHidden ? 'Recolher guia &lsaquo;' : 'Ler guia completo &rsaquo;';
+            });
+          }
+          grid.appendChild(card);
+
+          if (offersList.length > 0) {
+            appendOfferCard(offersList[offerCursor % offersList.length]);
+            offerCursor++;
+          }
+        });
       }
 
       document.querySelectorAll('.info-cat-btn').forEach((btn) => {
@@ -4539,7 +4649,7 @@
     })();
   </script>
   <script>
-    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       });
