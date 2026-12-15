@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="format-detection" content="telephone=no" />
   <title>HorímetroPro — Controle de Máquinas e Folha</title>
   <meta name="theme-color" content="#0f172a" />
@@ -274,7 +275,7 @@
           </button>
         </div>
 
-        <!-- Engrenagem de Configurações + Ícone Redondo do Usuário -->
+        <!-- Engrenagem + Ícone Redondo do Usuário -->
         <div class="flex items-center gap-2 shrink-0 relative">
           <button id="btn-header-settings" type="button" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-slate-300 hover:text-amber-300 flex items-center justify-center transition-all cursor-pointer" title="Configurações do App" aria-label="Configurações do App">
             <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
@@ -298,7 +299,7 @@
             </button>
 
 
-            <button id="nav-payroll" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition-colors cursor-pointer">
+            <button id="menu-open-payroll" type="button" class="w-full flex items-center justify-between px-3 py-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 text-xs font-bold transition-colors cursor-pointer">
               <span>Fechar Folha</span>
               <span>&rsaquo;</span>
             </button>
@@ -312,21 +313,6 @@
         </div>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800 w-full" aria-label="Navegação principal">
-        <button id="nav-machines" type="button" class="nav-btn flex-1 min-w-[76px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-center">
-          Máquinas
-        </button>
-        <button id="nav-operation" type="button" class="nav-btn flex-1 min-w-[84px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer flex items-center justify-center gap-1.5">
-          <span>Horímetro</span>
-          <span id="nav-live-dot" class="hidden w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        </button>
-        <button id="nav-operators" type="button" class="hidden nav-btn flex-1 min-w-[84px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-center">
-          Operadores
-        </button>
-        <button id="nav-info" type="button" class="nav-btn flex-1 min-w-[92px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all cursor-pointer text-center">
-          Linha Amarela
-        </button>
-      </nav>
     </div>
   </header>
 
@@ -491,10 +477,11 @@
             </svg>
             <span>Instalar App no Celular</span>
           </button>
-          <p class="text-[11px] text-slate-500">
-            <button id="btn-open-privacy-auth" type="button" class="hover:text-amber-400 underline underline-offset-2 cursor-pointer">
-              Política de Privacidade e Termos de Uso
-            </button>
+          <p class="text-[11px] text-slate-400 leading-relaxed">
+            Ao continuar, você concorda com a
+            <button id="btn-open-privacy-auth" type="button" class="text-amber-400 hover:text-amber-300 underline underline-offset-2 cursor-pointer">Política de Privacidade</button>
+            e os
+            <button id="btn-open-terms-auth" type="button" class="text-amber-400 hover:text-amber-300 underline underline-offset-2 cursor-pointer">Termos de Uso</button>.
           </p>
         </div>
       </div>
@@ -588,6 +575,35 @@
         </h3>
         <div id="recent-activities-list" class="space-y-2"></div>
       </div>
+
+  <!-- Banner Fixo de Rodapé (Largura Total) -->
+  <section id="affiliate-banner-bar" class="hidden w-full bg-slate-900 border border-slate-800 rounded-2xl shadow-lg overflow-hidden" aria-label="Ofertas e parceiros">
+    <div class="p-3 sm:p-4">
+      <div id="affiliate-banner-content" class="flex items-center gap-3 sm:gap-4 transition-opacity duration-300">
+        <div class="banner-thumb-box w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+          <img id="banner-img" src="" alt="" class="hidden w-full h-full object-cover transition-opacity duration-300" />
+          <span id="banner-fallback-icon" class="text-xs font-extrabold tracking-tight text-amber-400 px-1.5 text-center leading-tight">OFERTA</span>
+        </div>
+        <div class="min-w-0 flex-1 space-y-0.5">
+          <div class="flex items-center gap-1.5 flex-wrap">
+            <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Patrocinado</span>
+            <span id="banner-store" class="text-[11px] font-bold text-amber-400 truncate">Shopee</span>
+            <span id="banner-demo-tag" class="hidden text-[10px] text-slate-500">• Modelo</span>
+          </div>
+          <p id="banner-title" class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">Ofertas para oficina e obra</p>
+          <p id="banner-subtitle" class="text-[11px] text-slate-400 truncate">Confira promoções selecionadas</p>
+        </div>
+        <div class="flex items-center shrink-0">
+          <a id="banner-cta" href="https://shopee.com.br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-colors whitespace-nowrap shadow-md shadow-amber-500/20">
+            Ver Oferta
+          </a>
+        </div>
+      </div>
+      <div id="banner-dots" class="flex items-center justify-center gap-1.5 mt-1.5"></div>
+    </div>
+  </section>
+
+
     </section>
 
     <!-- TELA 2: HORÍMETRO E GANHO EM TEMPO REAL -->
@@ -595,9 +611,9 @@
       <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
         <!-- Seletor rápido de máquina -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-800">
-          <div>
+          <div class="min-w-0 flex-1">
             <p class="text-xs uppercase tracking-wider text-slate-400 font-semibold">Máquina em Operação</p>
-            <div id="op-machine-header" class="mt-1"></div>
+            <div id="op-machine-header" class="mt-1.5"></div>
           </div>
           <div class="sm:w-64">
             <label for="op-machine-select" class="block text-xs text-slate-400 mb-1">Trocar máquina</label>
@@ -928,7 +944,7 @@
           </h2>
           <p class="text-xs sm:text-sm text-slate-400">Personalize seu aplicativo, backup e preferências de trabalho.</p>
         </div>
-        <span class="app-version-badge self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-amber-300">Versão v2.0.6</span>
+        <span class="app-version-badge self-start sm:self-auto text-xs font-bold px-3 py-1 rounded-full bg-slate-900 border border-slate-800 text-amber-300">Versão v2.1.0</span>
       </div>
 
       <!-- Modalidade 1: Configurações do Cliente -->
@@ -992,12 +1008,33 @@
           <button id="btn-export-csv" type="button" class="bg-slate-950 hover:bg-slate-800 text-amber-300 border border-slate-700 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
             Exportar Backup CSV (Excel)
           </button>
-          <button id="btn-clear-app-cache" type="button" class="bg-slate-950 hover:bg-slate-800 text-sky-300 border border-sky-500/30 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
-            Limpar Cache e Atualizar App
+          <button id="btn-clear-app-cache" type="button" title="Atualiza o visual sem apagar a contagem ativa nem as horas já salvas" class="bg-slate-950 hover:bg-slate-800 text-sky-300 border border-sky-500/30 font-bold text-xs px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
+            Limpar Cache (Mantém Horas e Contagem)
           </button>
           <button id="btn-open-privacy-footer" type="button" class="bg-slate-950 hover:bg-slate-800 text-slate-300 border border-slate-700 font-semibold text-xs px-4 py-2.5 rounded-xl transition-colors cursor-pointer">
             Privacidade e Cookies
           </button>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold text-slate-200">Backup Local dos Dados (.json)</p>
+            <p class="text-[11px] text-slate-400">Salve uma cópia completa ou restaure seus registros em outro aparelho.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-export-backup" type="button" class="bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 font-semibold py-2 px-3.5 rounded-xl text-xs transition-colors cursor-pointer flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
+              </svg>
+              Exportar Backup (.json)
+            </button>
+            <button id="btn-import-backup" type="button" class="bg-slate-900 hover:bg-slate-800 text-slate-100 border border-slate-700 font-semibold py-2 px-3.5 rounded-xl text-xs transition-colors cursor-pointer flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12" />
+              </svg>
+              Importar Backup (.json)
+            </button>
+            <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" />
+          </div>
         </div>
       </div>
 
@@ -1090,7 +1127,7 @@
   </main>
 
   <!-- Botão Flutuante + (FAB) -->
-  <div id="fab-container" class="hidden fixed bottom-28 sm:bottom-32 right-4 z-40 flex flex-col items-end gap-2">
+  <div id="fab-container" class="hidden fixed bottom-20 sm:bottom-24 right-4 z-40 flex flex-col items-end gap-2">
     <div id="fab-menu" class="hidden flex-col items-end gap-2 mb-1">
       <button id="fab-action-launch" type="button" class="bg-slate-900 hover:bg-slate-800 text-white border border-slate-700 font-semibold text-xs px-3.5 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 cursor-pointer">
         <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
@@ -1108,56 +1145,57 @@
     </button>
   </div>
 
-  <!-- Banner Fixo de Rodapé (Largura Total) -->
-  <section id="affiliate-banner-bar" class="hidden fixed bottom-0 left-0 right-0 z-30 w-full bg-slate-900/95 border-t border-slate-700/90 backdrop-blur-md shadow-2xl" style="padding-bottom: max(0.5rem, env(safe-area-inset-bottom, 0px)); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);" aria-label="Ofertas e parceiros">
-    <div class="max-w-5xl mx-auto px-3 sm:px-5 pt-2.5 pb-1">
-      <div id="affiliate-banner-content" class="flex items-center gap-3 sm:gap-4 transition-opacity duration-300">
-        <div class="banner-thumb-box w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
-          <img id="banner-img" src="" alt="" class="hidden w-full h-full object-cover transition-opacity duration-300" />
-          <span id="banner-fallback-icon" class="text-xs font-extrabold tracking-tight text-amber-400 px-1.5 text-center leading-tight">OFERTA</span>
-        </div>
-        <div class="min-w-0 flex-1 space-y-0.5">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-300">Patrocinado</span>
-            <span id="banner-store" class="text-[11px] font-bold text-amber-400 truncate">Shopee</span>
-            <span id="banner-demo-tag" class="hidden text-[10px] text-slate-500">• Modelo</span>
-          </div>
-          <p id="banner-title" class="text-xs sm:text-sm font-bold text-white leading-snug line-clamp-2">Ofertas para oficina e obra</p>
-          <p id="banner-subtitle" class="text-[11px] text-slate-400 truncate">Confira promoções selecionadas</p>
-        </div>
-        <div class="flex items-center shrink-0">
-          <a id="banner-cta" href="https://shopee.com.br" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs px-3.5 py-2.5 rounded-xl transition-colors whitespace-nowrap shadow-md shadow-amber-500/20">
-            Ver Oferta
-          </a>
-        </div>
-      </div>
-      <div id="banner-dots" class="flex items-center justify-center gap-1.5 mt-1.5"></div>
-    </div>
-  </section>
+  <!-- Menu Fixo Inferior (Estilo App Nativo) -->
+  <nav id="bottom-nav" class="hidden fixed bottom-0 left-0 right-0 z-30 bg-slate-900/95 border-t border-slate-800 backdrop-blur-md shadow-2xl" style="padding-bottom: max(0.35rem, env(safe-area-inset-bottom, 0px)); padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);" aria-label="Navegação principal">
+    <div class="max-w-5xl mx-auto flex items-center justify-around px-1 pt-1.5 pb-1">
+      <button id="nav-machines" type="button" class="nav-btn flex-1 min-w-0 py-1 px-1 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+        </svg>
+        <span class="truncate">Início</span>
+      </button>
 
-  <!-- Barra de Backup Local (JSON) -->
-  <footer id="app-footer" class="hidden max-w-5xl w-full mx-auto safe-footer pb-32 sm:pb-36">
-    <div class="bg-slate-900/80 border border-slate-800 rounded-2xl px-4 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-      <div>
-        <p class="text-xs font-semibold text-slate-200">Backup Local dos Dados</p>
-        <p class="text-[11px] text-slate-400">Salve uma cópia em arquivo JSON ou restaure seus registros em outro aparelho.</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btn-export-backup" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2 px-3.5 rounded-xl text-xs transition-colors cursor-pointer flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3" />
-          </svg>
-          Exportar Backup (.json)
-        </button>
-        <button id="btn-import-backup" type="button" class="bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold py-2 px-3.5 rounded-xl text-xs transition-colors cursor-pointer flex items-center gap-1.5">
-          <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M17 8l-5-5-5 5M12 3v12" />
-          </svg>
-          Importar Backup (.json)
-        </button>
-        <input id="backup-file-input" type="file" accept=".json,application/json" class="hidden" />
-      </div>
+      <button id="nav-operation" type="button" class="nav-btn relative flex-1 min-w-0 py-1 px-1 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold transition-colors cursor-pointer">
+        <span id="nav-live-dot" class="hidden absolute top-0.5 right-1/4 w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        <span class="truncate">Horímetro</span>
+      </button>
+
+      <button id="nav-payroll" type="button" class="nav-btn flex-1 min-w-0 py-1 px-1 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg>
+        <span class="truncate">Folha</span>
+      </button>
+
+      <button id="nav-operators" type="button" class="hidden nav-btn flex-1 min-w-0 py-1 px-1 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="truncate">Equipe</span>
+      </button>
+
+      <button id="nav-info" type="button" class="nav-btn flex-1 min-w-0 py-1 px-1 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z" />
+        </svg>
+        <span class="truncate">Notícias</span>
+      </button>
+
+      <button id="nav-settings" type="button" class="nav-btn flex-1 min-w-0 py-1 px-1 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-semibold transition-colors cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+        </svg>
+        <span class="truncate">Ajustes</span>
+      </button>
     </div>
+  </nav>
+
+  <!-- Rodapé Discreto -->
+  <footer id="app-footer" class="hidden max-w-5xl w-full mx-auto safe-footer pb-24 sm:pb-28">
     <div id="footer-legal-meta" class="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1 mt-3 text-[10px] font-light tracking-wide text-slate-500/90">
       <span>HorímetroPro | v2.1.0</span>
       <span>•</span>
@@ -1533,27 +1571,57 @@
   <div id="privacy-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center safe-modal overflow-y-auto">
     <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto max-h-[90vh] overflow-y-auto">
       <div class="flex items-center justify-between gap-2">
-        <h3 class="text-base sm:text-lg font-bold text-white">Privacidade, Termos e Cookies</h3>
+        <h3 class="text-base sm:text-lg font-bold text-white">Privacidade e Termos de Uso</h3>
         <button id="btn-close-privacy-modal" type="button" class="text-slate-400 hover:text-white text-xl leading-none cursor-pointer">&times;</button>
       </div>
-      <div class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+        <button id="legal-tab-privacy" type="button" class="py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all cursor-pointer">
+          Privacidade (LGPD)
+        </button>
+        <button id="legal-tab-terms" type="button" class="py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer">
+          Termos de Uso
+        </button>
+      </div>
+
+      <div id="legal-panel-privacy" class="space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
           <p class="font-bold text-amber-400">1. Dados Coletados</p>
-          <p>O <strong>HorímetroPro</strong> armazena apenas as informações necessárias para o funcionamento do controle de máquinas: nome, e-mail, login via GitHub (quando utilizado), cadastro de máquinas, operadores, registros de horímetro, comprovantes enviados e avatar de perfil.</p>
+          <p>O <strong>HorímetroPro</strong> armazena apenas os dados necessários para o controle de máquinas: nome, e-mail, login via <strong>GitHub</strong> ou <strong>Google</strong> (quando escolhido), cadastro de máquinas, operadores, registros de horímetro, comprovantes e avatar de perfil.</p>
         </div>
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
           <p class="font-bold text-amber-400">2. Armazenamento e Segurança</p>
-          <p>Seus dados são salvos na nuvem (Supabase) com regras de isolamento por conta (RLS) e em cópia local no aparelho. Não vendemos nem compartilhamos seus dados pessoais com terceiros.</p>
+          <p>Os dados na nuvem são protegidos na infraestrutura Supabase com isolamento por conta (RLS), além de cópia local no aparelho. Não vendemos nem compartilhamos seus dados pessoais com terceiros.</p>
         </div>
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
           <p class="font-bold text-amber-400">3. Cookies, Armazenamento Local e Afiliados</p>
-          <p>Não usamos cookies de rastreamento. Utilizamos apenas armazenamento local essencial (<code>localStorage</code> e cache PWA) para manter sua sessão ativa e permitir o uso offline. Ao clicar em banners patrocinados (ex.: Shopee, Mercado Livre, AliExpress), você será redirecionado ao site parceiro, sujeito às políticas da respectiva loja.</p>
+          <p>Não usamos cookies de rastreamento publicitário. Utilizamos apenas armazenamento local essencial (<code>localStorage</code> e cache PWA) para manter sua sessão ativa e o uso offline. Banners de parceiros (Shopee, Mercado Livre, AliExpress) abrem sites externos sujeitos às políticas de cada loja.</p>
         </div>
         <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
           <p class="font-bold text-amber-400">4. Seus Direitos (LGPD) e Exclusão</p>
-          <p>Você pode exportar ou apagar seus dados locais a qualquer momento, ou solicitar a exclusão completa da sua conta e registros pelo e-mail <strong>srwalber047@gmail.com</strong>.</p>
+          <p>Você pode exportar ou apagar seus dados locais nas Configurações a qualquer momento, ou solicitar a exclusão completa da conta na nuvem pelo e-mail <strong>srwalber047@gmail.com</strong>.</p>
         </div>
       </div>
+
+      <div id="legal-panel-terms" class="hidden space-y-3 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
+          <p class="font-bold text-emerald-400">1. Ferramenta Auxiliar de Registro</p>
+          <p>O HorímetroPro é um aplicativo de apoio operacional. Ele <strong>não substitui</strong> o horímetro físico de fábrica da máquina, nem laudos técnicos, documentos fiscais ou registros trabalhistas oficiais.</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
+          <p class="font-bold text-emerald-400">2. Responsabilidade sobre Valores</p>
+          <p>Todos os cálculos de horas, médias, faturamento e folha dependem exclusivamente dos números informados pelo usuário. O desenvolvedor não se responsabiliza por divergências em acertos financeiros entre proprietários, gerentes, clientes e operadores.</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
+          <p class="font-bold text-emerald-400">3. Backup Local e Disponibilidade</p>
+          <p>Os dados salvos localmente dependem do navegador do seu aparelho. Exporte backups periódicos em <code>.json</code> nas Configurações antes de trocar de celular ou limpar os dados do navegador.</p>
+        </div>
+        <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 space-y-1">
+          <p class="font-bold text-emerald-400">4. Parceiros e Uso Adequado</p>
+          <p>Ofertas exibidas nos banners são de inteira responsabilidade das lojas parceiras (preço, estoque, entrega e garantia). É proibido tentar burlar controles de acesso ou explorar falhas no sistema.</p>
+        </div>
+      </div>
+
       <button id="btn-ok-privacy-modal" type="button" class="w-full bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold py-2.5 rounded-xl text-sm cursor-pointer">
         Fechar
       </button>
@@ -2040,17 +2108,20 @@
             void viewEl.offsetWidth;
             viewEl.classList.add('mask-reveal-in');
           }
-          if (v === 'payroll') return;
           const btn = document.getElementById(`nav-${v}`);
           if (!btn) return;
           if (v === 'operators' && !isGerente) {
             btn.classList.add('hidden');
             return;
           }
+          if (v === 'operators' && isGerente) {
+            btn.classList.remove('hidden');
+          }
+          const isOp = v === 'operation';
           if (v === view) {
-            btn.className = 'nav-btn flex-1 min-w-[76px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-500 text-slate-950 shadow transition-all cursor-pointer flex items-center justify-center gap-1.5';
+            btn.className = `nav-btn ${isOp ? 'relative ' : ''}flex-1 min-w-0 py-1 px-1 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-bold text-amber-400 transition-colors cursor-pointer`;
           } else {
-            btn.className = 'nav-btn flex-1 min-w-[76px] px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-slate-300 hover:text-white transition-all cursor-pointer flex items-center justify-center gap-1.5';
+            btn.className = `nav-btn ${isOp ? 'relative ' : ''}flex-1 min-w-0 py-1 px-1 flex flex-col items-center justify-center gap-0.5 text-[10px] sm:text-xs font-medium text-slate-400 hover:text-slate-200 transition-colors cursor-pointer`;
           }
         });
 
@@ -2609,12 +2680,20 @@
         const machine = getMachineById(activeMachineId);
 
         headerEl.innerHTML = `
-          <div class="flex flex-wrap items-center gap-2">
-            <span class="text-lg font-bold text-white">${escapeHtml(machine.nickname)}</span>
-            <span class="text-sm text-slate-300">(${escapeHtml(machine.name)} • ${escapeHtml(machine.model)} • ${machine.tonnage}t)</span>
-            <span class="text-xs font-mono-num font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">
-              ${formatBRL(machine.hourlyRate)}/h
-            </span>
+          <div class="flex items-center justify-between gap-3">
+            <div class="min-w-0 flex-1 space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-lg font-bold text-white">${escapeHtml(machine.nickname)}</span>
+                <span class="text-xs font-mono-num font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400">
+                  ${formatBRL(machine.hourlyRate)}/h
+                </span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 truncate">${escapeHtml(machine.name)}${machine.model ? ' • ' + escapeHtml(machine.model) : ''} • ${machine.tonnage}t</p>
+            </div>
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+              <img src="${escapeHtml(resolveMachineImage(machine))}" alt="${escapeHtml(machine.model || machine.name)}" class="w-full h-full object-contain p-0.5" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
+              <span class="hidden w-full h-full items-center justify-center">${getMachineFallbackSvg(machine.name, machine.model)}</span>
+            </div>
           </div>
         `;
 
@@ -3011,7 +3090,9 @@
       document.getElementById('nav-machines').addEventListener('click', () => switchView('machines'));
       document.getElementById('nav-operation').addEventListener('click', () => switchView('operation'));
       document.getElementById('nav-operators').addEventListener('click', () => switchView('operators'));
-      document.getElementById('nav-payroll').addEventListener('click', () => {
+      document.getElementById('nav-payroll').addEventListener('click', () => switchView('payroll'));
+      document.getElementById('nav-settings').addEventListener('click', () => switchView('settings'));
+      document.getElementById('menu-open-payroll').addEventListener('click', () => {
         closeUserMenu();
         switchView('payroll');
       });
@@ -3976,6 +4057,7 @@
         document.getElementById('app-main').classList.remove('hidden');
         document.getElementById('app-footer').classList.remove('hidden');
         const fabC = document.getElementById('fab-container'); if (fabC) fabC.classList.remove('hidden');
+        const bNav = document.getElementById('bottom-nav'); if (bNav) bNav.classList.remove('hidden');
         const roleLabel = user.role === 'gerente' ? 'Gerente' : (user.role === 'operador' ? 'Operador (Equipe)' : 'Autônomo');
         document.getElementById('header-user-label').textContent = `${roleLabel}: ${user.name}`;
         renderHeaderAvatar();
@@ -4007,6 +4089,7 @@
         document.getElementById('affiliate-banner-bar').classList.add('hidden');
         document.getElementById('app-footer').classList.add('hidden');
         const fabC = document.getElementById('fab-container'); if (fabC) fabC.classList.add('hidden');
+        const bNav = document.getElementById('bottom-nav'); if (bNav) bNav.classList.add('hidden');
         document.getElementById('view-auth').classList.remove('hidden');
         document.getElementById('login-form').reset();
         document.getElementById('register-form').reset();
@@ -4685,13 +4768,35 @@
         btn.classList.add('pulse-confirm-active');
       });
 
-      function openPrivacyModal() {
+      function setLegalModalTab(tab) {
+        const isTerms = tab === 'terms';
+        const pPanel = document.getElementById('legal-panel-privacy');
+        const tPanel = document.getElementById('legal-panel-terms');
+        const pBtn = document.getElementById('legal-tab-privacy');
+        const tBtn = document.getElementById('legal-tab-terms');
+        if (pPanel) pPanel.classList.toggle('hidden', isTerms);
+        if (tPanel) tPanel.classList.toggle('hidden', !isTerms);
+        if (pBtn) pBtn.className = !isTerms
+          ? 'py-1.5 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition-all cursor-pointer'
+          : 'py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer';
+        if (tBtn) tBtn.className = isTerms
+          ? 'py-1.5 rounded-lg text-xs font-bold bg-emerald-500 text-slate-950 transition-all cursor-pointer'
+          : 'py-1.5 rounded-lg text-xs font-semibold text-slate-300 hover:text-white transition-all cursor-pointer';
+      }
+      function openPrivacyModal(tab) {
+        setLegalModalTab(tab === 'terms' ? 'terms' : 'privacy');
         document.getElementById('privacy-modal').classList.remove('hidden');
       }
       function closePrivacyModal() {
         document.getElementById('privacy-modal').classList.add('hidden');
       }
-      document.getElementById('btn-open-privacy-auth').addEventListener('click', openPrivacyModal);
+      const lTabP = document.getElementById('legal-tab-privacy');
+      if (lTabP) lTabP.addEventListener('click', () => setLegalModalTab('privacy'));
+      const lTabT = document.getElementById('legal-tab-terms');
+      if (lTabT) lTabT.addEventListener('click', () => setLegalModalTab('terms'));
+      document.getElementById('btn-open-privacy-auth').addEventListener('click', () => openPrivacyModal('privacy'));
+      const btnTermsAuth = document.getElementById('btn-open-terms-auth');
+      if (btnTermsAuth) btnTermsAuth.addEventListener('click', () => openPrivacyModal('terms'));
       document.getElementById('btn-open-privacy-footer').addEventListener('click', openPrivacyModal);
       document.getElementById('btn-close-privacy-modal').addEventListener('click', closePrivacyModal);
       document.getElementById('btn-ok-privacy-modal').addEventListener('click', closePrivacyModal);
@@ -5428,7 +5533,7 @@
       const btnFooterPrivacy = document.getElementById('btn-footer-privacy');
       if (btnFooterPrivacy) btnFooterPrivacy.addEventListener('click', openPrivacyModal);
       const btnFooterTerms = document.getElementById('btn-footer-terms');
-      if (btnFooterTerms) btnFooterTerms.addEventListener('click', openPrivacyModal);
+      if (btnFooterTerms) btnFooterTerms.addEventListener('click', () => openPrivacyModal('terms'));
 
       // --- v2.0.6: LOGO HOME, CONFIGURAÇÕES (CLIENTE + ADMIN) E CATÁLOGO NUVEM ---
       const btnLogoHome = document.getElementById('btn-logo-home');
@@ -5731,7 +5836,8 @@
       const btnClearAppCache = document.getElementById('btn-clear-app-cache');
       if (btnClearAppCache) {
         btnClearAppCache.addEventListener('click', async () => {
-          showToast('Limpando cache do aplicativo...');
+          try { if (typeof saveState === 'function') saveState(); } catch (e) {}
+          showToast('Limpando cache visual (suas horas e contagem ativa estão seguras)...');
           try {
             if ('caches' in window) {
               const keys = await caches.keys();
