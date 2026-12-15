@@ -275,15 +275,8 @@
           </button>
         </div>
 
-        <!-- Engrenagem + Ícone Redondo do Usuário -->
+        <!-- Ícone Redondo do Usuário -->
         <div class="flex items-center gap-2 shrink-0 relative">
-          <button id="btn-header-settings" type="button" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-amber-500/50 text-slate-300 hover:text-amber-300 flex items-center justify-center transition-all cursor-pointer" title="Configurações do App" aria-label="Configurações do App">
-            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            </svg>
-          </button>
-
           <button id="btn-user-menu-toggle" type="button" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-slate-950 hover:bg-slate-800 border-2 border-amber-500/50 overflow-hidden flex items-center justify-center transition-all cursor-pointer shadow-md" aria-expanded="false" aria-haspopup="true" title="Menu do Usuário" aria-label="Menu do Usuário">
             <span id="header-avatar-wrap" class="w-full h-full rounded-full bg-slate-800 overflow-hidden flex items-center justify-center text-xs font-bold text-amber-400"></span>
           </button>
@@ -2690,7 +2683,7 @@
               </div>
               <p class="text-xs sm:text-sm text-slate-300 truncate">${escapeHtml(machine.name)}${machine.model ? ' • ' + escapeHtml(machine.model) : ''} • ${machine.tonnage}t</p>
             </div>
-            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0 shadow-md">
+            <div class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl bg-slate-950 border border-slate-800 overflow-hidden flex items-center justify-center shrink-0 shadow-lg">
               <img src="${escapeHtml(resolveMachineImage(machine))}" alt="${escapeHtml(machine.model || machine.name)}" class="w-full h-full object-contain p-0.5" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" />
               <span class="hidden w-full h-full items-center justify-center">${getMachineFallbackSvg(machine.name, machine.model)}</span>
             </div>
