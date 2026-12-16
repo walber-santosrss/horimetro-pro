@@ -1,4 +1,4 @@
-const CACHE_NAME = 'horimetro-pro-v29';
+const CACHE_NAME = 'horimetro-pro-v30';
 const ASSETS = [
   './',
   './index.html',
